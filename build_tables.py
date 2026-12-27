@@ -91,7 +91,9 @@ def main():
     blob = b"".join(group_delta_table(group)
                     for part in PARTITIONS for group in part)
     encoded = base64.b64encode(zlib.compress(blob, 9)).decode()
-    lines = [encoded[i:i + 100] for i in range(0, len(encoded), 100)]
+    # Long lines: base64 decoding ignores whitespace, so wrapping is
+    # purely cosmetic; 16384-char lines match the shipped tables.txt.
+    lines = [encoded[i:i + 16384] for i in range(0, len(encoded), 16384)]
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "tables.txt")
     with open(path, "w") as fh:
