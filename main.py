@@ -16,7 +16,9 @@ The tables are stored as (table value - Manhattan distance of the group),
 so the heuristic is  Manhattan(board) + max over partitions of the summed
 stored deltas.  They were computed offline by 0-1 BFS on each abstract
 problem (see build_tables.py) and are shipped deflated + base64 in
-tables.txt; they are only read and unpacked here.
+tables.txt; they are only read and unpacked here.  The base64 text is
+wrapped in long lines; base64 decoding ignores whitespace, so the line
+wrapping carries no information and the unpacked tables are unchanged.
 
 Search is exact A* (bucketed by f = g + h, largest g first inside a bucket)
 with a best-g table that allows re-opening a board reached with fewer moves,
