@@ -52,3 +52,9 @@ of the nine tables, 9 MiB unpacked) is about 0.08 s of each run above.
   the first group).
 - Unsolvable boards are excluded by the brief; the search raises if the
   f-buckets are exhausted rather than printing an unproven number.
+- `tables.txt` line wrapping: the base64 text is wrapped in long lines
+  (60 lines). Re-wrapping changed no data: the inflated blob is
+  byte-identical before and after (SHA-256
+  1def4517cea01e9ea7b88f40506e75e364ea38a7a3c3288291b0ca5b3f640b25),
+  base64 decoding ignores whitespace, and all seven public files still
+  reproduce the reference answers exactly after the re-wrap.
